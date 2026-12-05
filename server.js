@@ -94,6 +94,16 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
+if (process.env.VERCEL && !process.env.SERVE_FRONTEND) {
+  app.get('/', (_req, res) => {
+    res.json({
+      ok: true,
+      service: 'GREENS OF SOCIAL SOCIETY API',
+      health: '/api/health',
+    });
+  });
+}
+
 app.use('/api/auth', authRoutes);
 app.use('/api/members', membersRoutes);
 app.use('/api/management', managementRoutes);
